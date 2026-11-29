@@ -40,8 +40,8 @@ const earlierYears = seasons
   .filter((year) => year !== currentSeason.year && year > 0);
 const lede =
   earlierYears.length === 0
-    ? `We are preparing for the ${currentSeason.year} Season. Earlier Seasons are not listed yet.`
-    : `We are preparing for the ${currentSeason.year} Season. Earlier Seasons run from ${Math.min(...earlierYears)} through ${Math.max(...earlierYears)}.`;
+    ? `We are all in on the ${currentSeason.year} Season right now. Earlier Seasons will show up here once we have them listed.`
+    : `We are building toward the ${currentSeason.year} Season. Every Season from ${Math.min(...earlierYears)} through ${Math.max(...earlierYears)} is here — pick a year and see what we put on the field.`;
 ---
 
 <BaseLayout title="Seasons" variant="visual" description={lede}>
@@ -73,13 +73,19 @@ const lede =
         <div class="section-head">
           <h2><span class="mark-slash" aria-hidden="true">/</span> Our history</h2>
         </div>
-        <article class="placeholder">
-          <p class="placeholder-label">Placeholder</p>
-          <p>
-            A short summary of the whole run of the Hackbots will go here once someone has checked it. This paragraph is
-            not that history.
-          </p>
-        </article>
+        <p>
+          We started in 2010 at Farmington High School, and the first robot was mostly the box the kit of parts came in.
+          Money was tight, and the next season we were building out of a portable trailer. We kept at it. In 2013,
+          students from all three high schools became one team, we became the Hackbots, Bosch signed on as our first
+          steady sponsor, and we reached Worlds. That is the team you are looking at now.
+        </p>
+        <p>
+          A lot of seasons since then have asked us to figure it out. When a coach left, student leadership got us to
+          Worlds anyway. During the pandemic we tutored younger students from home, packed STEM kits, and still came
+          back: in 2022 we finished a Robot in six weeks and earned a Worlds berth again. We won our first Impact
+          Award in 2023, started STEM is for Everyone in 2025, and in 2026 had the best season we have ever had. We
+          ranked 9th of 531 teams in Michigan, won Jackson, and made Worlds for the sixth year in a row.
+        </p>
       </section>
 
       <section class="seasons-block">

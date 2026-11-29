@@ -39,10 +39,6 @@
   margin: 0;
 }
 
-.donate-main .shirt-offer p {
-  max-width: 40rem;
-}
-
 .donate-block + .donate-block {
   margin-top: 1.85rem;
   padding-top: 1.85rem;

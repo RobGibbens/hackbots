@@ -13,6 +13,6 @@
     "test": "node --experimental-strip-types --test src/data/site.test.ts src/data/calendar.test.ts src/data/hero.test.ts src/data/season-recap.test.ts src/data/frc-client.test.ts"
   },
   "dependencies": {
-    "astro": "^7.4.8"
+    "astro": "^7.4.13"
   }
 }

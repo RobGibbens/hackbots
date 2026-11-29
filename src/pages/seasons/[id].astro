@@ -54,13 +54,13 @@ function isExternal(href: string): boolean {
 
 const stats = [
   { name: "record", label: "Record" },
-  { name: "world", label: "World rank" },
-  { name: "epa", label: "Total EPA" },
-  { name: "country", label: "Country rank" },
+  { name: "world", label: "World rank", source: "statbotics" as const },
+  { name: "epa", label: "Total EPA", source: "statbotics" as const },
+  { name: "country", label: "Country rank", source: "statbotics" as const },
   { name: "district", label: "District rank" },
-  { name: "auto", label: "Auto" },
-  { name: "teleop", label: "Teleop" },
-  { name: "endgame", label: "Endgame" },
+  { name: "auto", label: "Auto", source: "statbotics" as const },
+  { name: "teleop", label: "Teleop", source: "statbotics" as const },
+  { name: "endgame", label: "Endgame", source: "statbotics" as const },
 ];
 ---
 
@@ -116,7 +116,7 @@ const stats = [
         <dl class="season-stats">
           {
             stats.map((stat) => (
-              <div class="season-stat">
+              <div class="season-stat" data-stat-source={stat.source} hidden={stat.source ? true : undefined}>
                 <dt>{stat.label}</dt>
                 <dd data-stat={stat.name}>
                   <span class="skeleton skeleton-stat" aria-hidden="true"></span>
@@ -125,7 +125,7 @@ const stats = [
             ))
           }
         </dl>
-        <p class="season-source">Events from The Blue Alliance. EPA from Statbotics.</p>
+        <p class="season-source" data-season-source>Events from The Blue Alliance.</p>
       </section>
 
       <div class="season-story">
@@ -275,6 +275,15 @@ const stats = [
     if (node) node.textContent = dash(value);
   }
 
+  function showStatboticsStats() {
+    if (!(root instanceof HTMLElement)) return;
+    for (const cell of root.querySelectorAll('[data-stat-source="statbotics"]')) {
+      if (cell instanceof HTMLElement) cell.hidden = false;
+    }
+    const source = root.querySelector("[data-season-source]");
+    if (source) source.textContent = "Events from The Blue Alliance. EPA from Statbotics.";
+  }
+
   function finishLoad() {
     if (root instanceof HTMLElement) root.setAttribute("aria-busy", "false");
     if (eventsRoot instanceof HTMLElement) eventsRoot.setAttribute("aria-busy", "false");
@@ -416,13 +425,16 @@ const stats = [
           }
           const recap = result.recap;
           setStat("record", recap.record);
-          setStat("world", recap.worldRank);
-          setStat("epa", recap.totalEpa);
-          setStat("country", recap.countryRank);
           setStat("district", recap.districtRank);
-          setStat("auto", recap.auto);
-          setStat("teleop", recap.teleop);
-          setStat("endgame", recap.endgame);
+          if (!result.statboticsError) {
+            setStat("world", recap.worldRank);
+            setStat("epa", recap.totalEpa);
+            setStat("country", recap.countryRank);
+            setStat("auto", recap.auto);
+            setStat("teleop", recap.teleop);
+            setStat("endgame", recap.endgame);
+            showStatboticsStats();
+          }
           if (list instanceof HTMLElement && status instanceof HTMLElement) {
             list.replaceChildren();
             if (!recap.started) {

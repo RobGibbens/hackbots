@@ -13,8 +13,14 @@ const sponsors = withBase(import.meta.env.BASE_URL, routes.sponsors);
 <section class="shirt-offer" data-shirt-offer="open" hidden={!open}>
   <h2>{currentSeason.year} team shirt donations</h2>
   <p>
-    Hackbot families can add one line to the back of this season's team shirt for ${shirtOffer.amountUsd}.
-    If your donation arrives on or before {shirtOffer.deadlineLabel}, your line goes on the shirt. The next day, we close the offer.
+    We wear our team shirt everywhere, competitions, outreach, late nights in the shop. The back is covered in
+    family names from people who helped make the season real. For ${shirtOffer.amountUsd}, your family can put your
+    name there too: one custom line on the back, right alongside the rest of the Hackbots.
+  </p>
+  <p>
+    It's one of the coolest ways to back us. That donation helps prevent money from becoming the thing that
+    stops us from building the best robot we can. Send it in by {shirtOffer.deadlineLabel} so your line makes the
+    print order, after that, we close the list for this season.
   </p>
   <p>
     Please <a href={`mailto:${team.email}`}>contact us</a> to sign up.
