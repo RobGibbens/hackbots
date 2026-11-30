@@ -1,6 +1,19 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { heroTiming } from "./hero.ts";
+import { heroPhotoAlt, heroTiming } from "./hero.ts";
+
+describe("hero alt text", () => {
+  it("uses the mapped description for a known hero filename", () => {
+    assert.equal(
+      heroPhotoAlt("../../assets/hero/plaque.png", 0, 8),
+      "Hackbots Students with a REBUILT Uncover the Future award plaque at a competition",
+    );
+  });
+
+  it("falls back to a unique index label for unknown files", () => {
+    assert.equal(heroPhotoAlt("../../assets/hero/new-slide.jpg", 2, 5), "The Hackbots, photo 3 of 5");
+  });
+});
 
 describe("hero crossfade", () => {
   it("keeps the original three-photo loop", () => {

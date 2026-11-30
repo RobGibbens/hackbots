@@ -1,3 +1,23 @@
+/** Alt text keyed by hero image filename (e.g. `plaque.png`). */
+export const heroImageAlts: Record<string, string> = {
+  "plaque.png": "Hackbots Students with a REBUILT Uncover the Future award plaque at a competition",
+  "robocamp.png": "A Student at RoboCamp smiling at a table with teammates",
+  "2026-0328-dg-hackbots0152.jpg": "The Hackbots at the 2026 Livonia district event",
+  "2026-0404-dg-hackbots2472.jpg": "The Hackbots on the competition field, April 4, 2026",
+  "2026-0404-dg-hackbots2504.jpg": "Hackbots Students in the pit area, April 4, 2026",
+  "2026-0418-dg-hackbots3063.jpg": "The Hackbots at an FRC event, April 18, 2026",
+  "2026-0418-dg-hackbots3111.jpg": "Hackbots Students working on the robot, April 18, 2026",
+  "2026-0418-dg-hackbots3154.jpg": "The Hackbots team at an FRC competition, April 18, 2026",
+};
+
+/** Glob import path or basename → accessible alt text for that hero slide. */
+export function heroPhotoAlt(assetPath: string, index: number, total: number): string {
+  const file = assetPath.split("/").pop() ?? assetPath;
+  const mapped = heroImageAlts[file];
+  if (mapped) return mapped;
+  return `The Hackbots, photo ${index + 1} of ${total}`;
+}
+
 /** Seconds each photo stays fully visible, including the crossfade into the next one. */
 const HOLD_SECONDS = 7;
 /** Crossfade length. Matches the original three-photo hero. */
