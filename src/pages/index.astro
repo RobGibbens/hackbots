@@ -1,5 +1,6 @@
 ---
 import { Image } from "astro:assets";
+import hackbotsLogo from "../../assets/hackbots_logo.jpg";
 import "../styles/home.css";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { getCollection } from "astro:content";
@@ -215,8 +216,13 @@ const donate = withBase(base, routes.donate);
   <section class="rally">
     <div class="wrap rally-inner">
       <div class="rally-copy">
-        <h2>Support the {team.name}</h2>
-        <p class="rally-lead">Your generosity helps us build a brighter future, for our team, our community, and for STEM.</p>
+        <div class="rally-logo-frame">
+          <Image class="rally-logo" src={hackbotsLogo} alt="" widths={[240, 480]} sizes="10rem" />
+        </div>
+        <div class="rally-copy-text">
+          <h2>Support the {team.name}</h2>
+          <p class="rally-lead">Your generosity helps us build a brighter future, for our team, our community, and for STEM.</p>
+        </div>
       </div>
       <div class="rally-aside">
         <p>Consider making a donation, becoming a sponsor, or volunteering your time and expertise.</p>

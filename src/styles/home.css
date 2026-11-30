@@ -677,31 +677,61 @@ a.event-item:hover {
   align-items: center;
 }
 
+.rally-copy {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 1.15rem;
+  align-items: stretch;
+  min-width: 0;
+}
+
+.rally-logo-frame {
+  position: relative;
+  contain: size;
+  aspect-ratio: 755 / 547;
+  align-self: stretch;
+  justify-self: start;
+}
+
+.rally-logo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: invert(1);
+  mix-blend-mode: screen;
+}
+
+.rally-copy-text {
+  min-width: 0;
+}
+
 .rally h2 {
   margin: 0;
   color: #fff;
-  font-size: clamp(2.4rem, 4.5vw, 3.35rem);
+  font-size: clamp(1.55rem, 2.4vw, 2.05rem);
   font-style: normal;
   font-weight: 700;
-  line-height: 1.05;
+  line-height: 1.08;
 }
 
 .rally-lead {
-  max-width: 32rem;
-  margin: 0.9rem 0 0;
+  max-width: 26rem;
+  margin: 0.45rem 0 0;
   color: #fff;
-  font-size: 1.2rem;
+  font-size: 0.95rem;
   font-style: normal;
   font-weight: 600;
-  line-height: 1.4;
+  line-height: 1.35;
 }
 
 .rally-aside p {
   margin: 0;
-  max-width: 26rem;
+  max-width: 22rem;
   color: #fff;
-  font-size: 1.05rem;
-  line-height: 1.5;
+  font-size: 0.92rem;
+  line-height: 1.45;
 }
 
 .rally-actions {
@@ -716,6 +746,7 @@ a.event-item:hover {
   background: transparent;
   color: #fff;
   box-shadow: none;
+  font-size: 0.92rem;
 }
 
 .rally .button.primary {
@@ -814,6 +845,36 @@ a.event-item:hover {
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
+}
+
+@media (max-width: 720px) {
+  .rally-copy {
+    column-gap: 0.75rem;
+  }
+
+  .rally h2 {
+    font-size: 1.2rem;
+  }
+
+  .rally-lead {
+    font-size: 0.8rem;
+  }
+
+  .rally-aside p,
+  .rally .button {
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .rally-copy {
+    grid-template-columns: 6.9rem minmax(0, 1fr);
+  }
+
+  .rally-logo-frame {
+    width: 100%;
+    justify-self: stretch;
+  }
 }
 
 @media (max-width: 900px) {
