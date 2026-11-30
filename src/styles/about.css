@@ -93,10 +93,21 @@
   text-align: center;
 }
 
-.group-grid svg {
-  width: 2rem;
-  height: 2rem;
-  color: #6c3f99;
+.group-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 0.55rem;
+  background: #6c3f99;
+}
+
+.group-icon svg {
+  width: 1.65rem;
+  height: 1.65rem;
+  color: #fff;
 }
 
 .group-grid li:not(:nth-child(3n + 1)) {
