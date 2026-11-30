@@ -153,8 +153,8 @@ export const social = {
 
 export const shirtOffer = {
   amountUsd: 250,
-  deadline: "2026-12-01",
-  deadlineLabel: "December 1, 2026",
+  deadline: "2026-12-15",
+  deadlineLabel: "December 15, 2026",
 };
 
 export const currentSeason = {

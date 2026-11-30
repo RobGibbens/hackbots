@@ -18,20 +18,20 @@ import {
 } from "./site.ts";
 
 describe("shirt offer", () => {
-  it("is open on the evening of December 1, 2026 in Detroit", () => {
-    const evening = new Date("2026-12-02T04:30:00Z");
+  it("is open on the evening of December 15, 2026 in Detroit", () => {
+    const evening = new Date("2026-12-16T04:30:00Z");
     assert.equal(shirtOfferIsOpen(evening), true);
   });
 
-  it("is closed on the morning of December 2, 2026 in Detroit", () => {
-    const morning = new Date("2026-12-02T05:30:00Z");
+  it("is closed on the morning of December 16, 2026 in Detroit", () => {
+    const morning = new Date("2026-12-16T05:30:00Z");
     assert.equal(shirtOfferIsOpen(morning), false);
   });
 
   it("costs 250 dollars per name and names the 2027 deadline", () => {
     assert.equal(shirtOffer.amountUsd, 250);
-    assert.equal(shirtOffer.deadline, "2026-12-01");
-    assert.equal(shirtOffer.deadlineLabel, "December 1, 2026");
+    assert.equal(shirtOffer.deadline, "2026-12-15");
+    assert.equal(shirtOffer.deadlineLabel, "December 15, 2026");
     assert.equal(currentSeason.year, 2027);
     assert.equal(currentSeason.hasShirtOffer, true);
   });
