@@ -151,3 +151,13 @@ Confirm each of these in a normal browser before the meeting. Drop any row that 
 | 404 Not Found | https://www.fpsrobotics.com/cdn-cgi/l/email-protection | Contact email. Demo this only if the address fails when clicked on the contact page. |
 | 404 Not Found | https://www.fpsrobotics.com/uploads/1/3/3/0/133049844/splitting_water.pdf | Splitting Water Activity, on Resources. This is the click to use if it still fails. |
 | 404 Not Found | https://www.fpsrobotics.com/files/theme/fonts/Cento-bold??1788474134 | Cento Bold, in the stylesheet. Leave this one in the list and off the screen. |
+
+## What comes next
+
+If this is approved, the follow-up is:
+
+- Move the code to the Hackbots' GitHub account.
+- Set up Cloudflare Pages.
+- Set up the GitHub pipeline that publishes the site to Cloudflare.
+- Change the DNS settings for fpsrobotics.com.
+- Teach the Programming Group how to update the site.
