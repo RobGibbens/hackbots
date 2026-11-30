@@ -24,6 +24,11 @@
 .events-hero .wrap {
   position: relative;
   z-index: 2;
+  container-type: inline-size;
+}
+
+.visual .page-hero.events-hero h1 {
+  font-size: min(clamp(2.25rem, 5vw + 2rem, 6.6rem), calc(100cqi / 8.1));
 }
 
 .events-main {
